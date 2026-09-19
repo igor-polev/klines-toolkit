@@ -8,11 +8,28 @@ Created on Mon Oct 16 09:31:11 2023
 @author: IGOR POLEV
 """
 
+# Secrets are kept out of version control. Copy kt_secrets_example.py to
+# kt_secrets.py and put your own values there; kt_secrets.py is gitignored.
+try:
+    from kt_secrets import (
+        _BOT_TOKEN_MONITOR,
+        _BOT_TOKEN_ALERTS,
+        _BOT_CHAT_ID,
+    )
+except ImportError as ex:
+    raise ImportError(
+        "kt_secrets.py not found. Copy kt_secrets_example.py to kt_secrets.py "
+        "and fill in your Telegram bot tokens and chat id, or set _USE_BOTS = False "
+        "and provide empty values."
+    ) from ex
+
 _MIN_MONITOR_RANK = 1.5
 
 _INTERVAL   = 5
 _PARAM_SET  = 'MAIN_SET5'
 _DATA_CHUNK = 120 * 24 * 3600 * 1000 # in ms
+
+_DEBUG_OUTPUT          = False
 
 _USE_BOTS              = False
 _SEND_OPEN_GROUPS      = True
@@ -54,9 +71,6 @@ _INFO_URL        = "/fapi/v1/exchangeInfo"
 
 _BINANCE_FUTURES_URL = "https://www.binance.com/en/futures/"
 _TRADINGVIEW_URL     = "https://ru.tradingview.com/chart/aln9b0qK/?symbol="
-_BOT_TOKEN_MONITOR   = '6910755004:AAGfi1OIKZ7IAXSDHB5IR9SKxoqsfPDJ0no'
-_BOT_TOKEN_ALERTS    = '6789740433:AAHWsgIRkpw-SoBFx6nxtCePGUo7s4dZT-s'
-_BOT_CHAT_ID         = 6349677666
 
 _HOME_DIR            = "/home/igor/Crypto/"
 _DB_FILE             = _HOME_DIR + "db/binance_data.db"

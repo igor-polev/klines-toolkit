@@ -1,5 +1,7 @@
 __pycache__/
 
+kt_secrets.py
+
 ktlog_zero_trades.txt
 ktlog_tick_changes.txt
 ktlog_url_errors.txt
