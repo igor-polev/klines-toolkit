@@ -10,3 +10,11 @@ ktlog_unknown_errors.txt
 
 kt_bot_monitor.lock
 kt_bot_alerts.lock
+
+.venv/
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+.pytest_cache/
+*.egg-info/

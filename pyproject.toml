@@ -1,0 +1,23 @@
+[build-system]
+requires      = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name            = "klines-toolkit"
+version         = "0.2.0"
+description     = "Binance USD-M futures data pipeline, scalping detection, and ML toolkit"
+requires-python = ">=3.11"
+dependencies    = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "duckdb",
+    "aiohttp",
+    "lightgbm",
+    "scikit-learn",
+    "plotly",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
