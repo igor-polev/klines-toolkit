@@ -93,11 +93,12 @@ def _simulate_direction(
 
 
 def label_events_1m(
-    events_df   : pd.DataFrame,
-    df_1m       : pd.DataFrame,
-    sl_atr      : float = SL_ATR_MULT,
-    tp_atr      : float = TP_ATR_MULT,
-    horizon_min : int   = HORIZON_MINUTES,
+    events_df    : pd.DataFrame,
+    df_1m        : pd.DataFrame,
+    sl_atr       : float = SL_ATR_MULT,
+    tp_atr       : float = TP_ATR_MULT,
+    horizon_min  : int   = HORIZON_MINUTES,
+    min_risk_pct : float = 0.0,
 ) -> pd.DataFrame:
     """Label each causal event for BOTH bounce (-side) and breakout (+side) on 1m bars."""
     if events_df.empty or df_1m.empty:
@@ -149,8 +150,10 @@ def label_events_1m(
 
         entry_price = float(open_1m[pos])
         risk_dist   = sl_atr * atr_val
-        reward_dist = tp_atr * atr_val
-        if entry_price <= 0.0 or risk_dist <= 0.0:
+        if min_risk_pct > 0.0 and entry_price > 0.0:
+            risk_dist = max(risk_dist, min_risk_pct * entry_price)
+        reward_dist = (tp_atr / sl_atr) * risk_dist if sl_atr > 0.0 else 0.0
+        if entry_price <= 0.0 or risk_dist <= 0.0 or reward_dist <= 0.0:
             continue
         risk_pct = risk_dist / entry_price
 
